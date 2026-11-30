@@ -1,0 +1,14 @@
+{
+  "name": "use2case",
+  "version": "1.0.0",
+  "description": "Convert UCX v1 XML into UML 2.5 use case diagrams (SVG) with automatic layout. Zero dependencies.",
+  "main": "src/use2case.js",
+  "bin": { "use2case": "src/use2case.js" },
+  "files": ["src/", "SCHEMA.md"],
+  "scripts": {
+    "test": "node tests/run.js",
+    "example": "node src/use2case.js examples/bookstore.xml -o examples/bookstore.svg && node src/use2case.js examples/bookstore.xml --theme blue -o examples/bookstore-blue.svg"
+  },
+  "engines": { "node": ">=14" },
+  "private": true
+}

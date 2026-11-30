@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram title="Online Bookstore" desc="Customer and back-office use cases of the online bookstore.">
+  <actor id="cust" name="Customer"/>
+  <actor id="member" name="Member"/>
+  <actor id="guest" name="Guest"/>
+  <actor id="pay" name="Payment Gateway" kind="system" side="right"/>
+  <actor id="clerk" name="Clerk" side="right"/>
+
+  <subject id="shop" name="Web Shop">
+    <usecase id="browse" name="Browse Catalog"/>
+    <usecase id="checkout" name="Checkout">
+      <extensionPoint id="epPay" name="payment"/>
+      <extensionPoint id="epShip" name="shipping"/>
+    </usecase>
+    <usecase id="coupon" name="Apply Coupon"/>
+    <usecase id="login" name="Authenticate"/>
+    <usecase id="payUc" name="Process Payment" abstract="true"/>
+    <usecase id="card" name="Pay by Card"/>
+    <usecase id="wallet" name="Pay by Wallet"/>
+    <usecase id="track" name="Track Order" subjects="back"/>
+  </subject>
+
+  <subject id="back" name="Back Office" stereotype="subsystem">
+    <package id="ful" name="Fulfilment">
+      <usecase id="ship" name="Ship Order"/>
+    </package>
+  </subject>
+
+  <association from="cust" to="browse"/>
+  <association id="aCo" from="cust" to="checkout" fromMult="1" toMult="0..*"/>
+  <association from="cust" to="track"/>
+  <association from="pay" to="payUc" navigable="to"/>
+  <association from="clerk" to="ship"/>
+  <association from="clerk" to="track"/>
+
+  <generalization child="member" parent="cust"/>
+  <generalization child="guest" parent="cust"/>
+  <generalization child="card" parent="payUc"/>
+  <generalization child="wallet" parent="payUc"/>
+
+  <include from="checkout" to="login"/>
+  <include from="checkout" to="payUc"/>
+  <extend from="coupon" to="checkout" points="epPay" condition="cart has promo code"/>
+
+  <note id="n1" for="aCo">A customer may hold many open checkouts.</note>
+  <note id="n2" for="guest">Guests checkout without saving card data.</note>
+</diagram>
