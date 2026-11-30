@@ -81,13 +81,31 @@ For in-page rendering, any modern browser works. Nothing else is needed: no npm 
 
 ### Install as a Node.js package
 
-To use Use2Case in another Node.js project, install it as a package. That gives you `require('use2case')` in your code and a `use2case` command in your project. Use2Case is not published to the npm registry yet, so install it with one of these methods:
+To use Use2Case in another Node.js project, install it as a package. That gives you `require('use2case')` in your code and a `use2case` command in your project.
+
+The quickest way is to install it straight from the public GitHub repository. Run this inside your project:
+
+```bash
+npm install github:zulfahmi-ardiansah/pub-use-to-case
+```
+
+npm downloads the repository and installs it under the name `use2case`. Your `package.json` records it as `"use2case": "github:zulfahmi-ardiansah/pub-use-to-case"`, so teammates get it with a plain `npm install`.
+
+| To install… | Run this |
+| --- | --- |
+| The latest version (`main` branch) | `npm install github:zulfahmi-ardiansah/pub-use-to-case` |
+| A specific branch | `npm install github:zulfahmi-ardiansah/pub-use-to-case#main` |
+| A fixed commit (best for CI) | `npm install github:zulfahmi-ardiansah/pub-use-to-case#<commit-sha>` |
+| With the full git URL | `npm install git+https://github.com/zulfahmi-ardiansah/pub-use-to-case.git` |
+
+> **Note:** npm doesn't update a GitHub install by itself. To pick up the newest commit later, run `npm install github:zulfahmi-ardiansah/pub-use-to-case` again, or `npm update use2case`.
+
+Without internet access, or to work on Use2Case and your project side by side, use one of the offline methods instead:
 
 | Method | Best for | Run this inside your project |
 | --- | --- | --- |
 | **From a local folder** | Working on Use2Case and your project side by side | `npm install /path/to/use2case` |
-| **From a packed file** | Sharing a fixed version with teammates or CI | `npm install /path/to/use2case-1.0.0.tgz` |
-| **From a git repository** | Teams that can reach the repository | `npm install git+https://<git-host>/<owner>/<repo>.git` |
+| **From a packed file** | Sharing a fixed version with no network access | `npm install /path/to/use2case-1.0.0.tgz` |
 
 **To make the packed file**, run this from the Use2Case repository root:
 
@@ -112,7 +130,7 @@ npx use2case diagram.xml -o diagram.svg
 
 You can also add it to the `scripts` section of your `package.json`, for example `"diagrams": "use2case docs/usecases.xml -o docs/usecases.svg"`, and then run `npm run diagrams`.
 
-> **Note:** With the local-folder method, npm links to the folder, so any change to Use2Case is picked up immediately. With the packed-file and git methods, your project gets a fixed copy. To update it, run `npm install` again with the new file or the new commit.
+> **Note:** With the local-folder method, npm links to the folder, so any change to Use2Case is picked up immediately. With the packed-file method, your project gets a fixed copy. To update it, install the new file.
 
 ---
 
